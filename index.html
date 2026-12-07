@@ -718,7 +718,7 @@
       increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const SEBPAY_LINK = "https://new.sebpay.bj/pay/frais-dinscription-EoD7BP";
+    const SEBPAY_LINK = "https://new.sebpay.bj/pay/frais-dachat-ud2EVG";
     const ACTIVATION_FEE_FCFA = 2150;
     const MIN_WITHDRAWAL_FCFA = 2000;
     const ADMIN_EMAIL = "admin@sbc.com";
@@ -1472,7 +1472,7 @@
           ` : ""}
 
           <p class="gate-text" style="margin-bottom:10px;font-size:12.5px;">
-            1. Cliquez sur le bouton vert ci-dessous pour payer <strong>2 150 FCFA</strong> via <strong>Sebpay</strong>.<br/>
+            1. Cliquez sur le bouton vert ci-dessous pour accéder à <strong>Sebpay</strong> et remplir le formulaire de paiement.<br/>
             2. Revenez ici et entrez votre référence de transaction pour confirmer.
           </p>
 
@@ -1493,7 +1493,7 @@
               </select>
             </div>
             <div class="field">
-              <label>Référence / ID de transaction (2 150 FCFA)</label>
+              <label>Référence / ID de transaction (ex: ID reçu par SMS ou reçu Sebpay)</label>
               <input type="text" id="actPayRef" required placeholder="Ex: SEB-2150984" />
             </div>
             <button type="submit" class="btn-primary" id="submitActivationBtn">
@@ -1806,8 +1806,8 @@
           ${formatPrice(cPack)} • +${cPack.contactsCount.toLocaleString("fr-FR")} contacts (${cPack.channel})
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">
-          1. Réglez votre pack de contacts via <strong>Sebpay</strong>.<br/>
-          2. Saisissez votre lien/profil de statut (${cPack.channel}) et la référence de transaction pour enregistrer votre commande.
+          1. Cliquez sur le bouton vert pour ouvrir <strong>Sebpay</strong> et remplir le formulaire de paiement.<br/>
+          2. Revenez ici saisir votre contact (${cPack.channel}) et la référence de transaction.
         </p>
 
         <a href="${SEBPAY_LINK}" target="_blank" rel="noopener noreferrer" class="btn-sebpay">
@@ -1829,7 +1829,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Référence / ID de transaction</label>
+            <label>Référence / ID de transaction (reçu Sebpay ou SMS)</label>
             <input type="text" id="contactPayRef" required placeholder="Ex: SEB-774120" />
           </div>
           <button type="submit" class="btn-green" id="confirmContactBtn">Valider l'achat de contacts</button>
@@ -1917,7 +1917,7 @@
           ${formatPrice(pack)} • À vie
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;">
-          1. Cliquez sur le bouton ci-dessous pour régler votre pack via <strong>Sebpay</strong>.<br/>
+          1. Cliquez sur le bouton ci-dessous pour ouvrir <strong>Sebpay</strong> et remplir le formulaire de paiement.<br/>
           2. Revenez ici et saisissez l'ID / référence de votre transaction pour activer votre pack.
         </p>
 
@@ -1974,7 +1974,7 @@
 
     const TUTORIAL_STEPS = [
       { title: "1. Inscription & Connexion", text: "Dès l'ouverture du lien, inscrivez-vous avec votre numéro WhatsApp Congo (+242) ou connectez-vous à votre compte SBC." },
-      { title: "2. Activation du compte", text: "Activez votre compte (2 150 FCFA) pour accéder à l'ensemble des services." },
+      { title: "2. Activation du compte", text: "Cliquez sur Payer via Sebpay, remplissez le formulaire de paiement et confirmez votre référence pour activer votre compte." },
       { title: "3. Achetez des contacts WA, FB & TikTok", text: "Démarrez dès 500 contacts à 7 500 FCFA jusqu'au Pack VIP 6 000 contacts pour faire suivre vos statuts." },
       { title: "4. Gagnez de l'argent sur vos vues", text: "Enregistrez les vues de vos statuts et cumulez des gains dans votre portefeuille." },
       { title: "5. Lancez votre retrait", text: "Allez dans Portefeuille & Retrait dès 2 000 FCFA pour demander votre paiement." }
