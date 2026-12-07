@@ -122,6 +122,24 @@
       color: var(--ink);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
+    .forgot-link-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+    .forgot-link-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .forgot-link-btn:hover {
+      text-decoration: underline;
+    }
 
     /* Phone prefix Congo */
     .phone-input-wrap {
@@ -701,6 +719,7 @@
       onAuthStateChanged,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
@@ -917,7 +936,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function formatPrice(item) {
@@ -1308,6 +1327,53 @@
     window.approveWithdrawal = approveWithdrawal;
     window.rejectWithdrawalAndRefund = rejectWithdrawalAndRefund;
 
+    function openForgotPasswordModal(prefillEmail = "") {
+      openModal(`
+        <h3 style="font-size:18px;font-weight:850;margin-bottom:6px;">Mot de passe oublié</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.45;">
+          Entrez l'adresse e-mail associée à votre compte. Nous vous enverrons un lien pour réinitialiser votre mot de passe.
+        </p>
+        <form id="forgotPasswordForm">
+          <div class="field">
+            <label>Adresse e-mail du compte</label>
+            <input type="email" id="resetEmailInput" required placeholder="exemple@email.com" value="${prefillEmail}" />
+          </div>
+          <button type="submit" class="btn-primary" id="sendResetEmailBtn">
+            Envoyer le lien de récupération
+          </button>
+        </form>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="closeResetModalBtn">Annuler</button>
+        </div>
+      `);
+
+      document.getElementById("closeResetModalBtn").addEventListener("click", closeModal);
+
+      document.getElementById("forgotPasswordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("resetEmailInput").value.trim();
+        const btn = document.getElementById("sendResetEmailBtn");
+        btn.disabled = true;
+        btn.textContent = "Envoi en cours...";
+
+        try {
+          await sendPasswordResetEmail(auth, emailVal);
+          closeModal();
+          showToast(`E-mail de réinitialisation envoyé à ${emailVal} (vérifiez vos spams)`);
+        } catch (err) {
+          let msg = "Impossible d'envoyer l'e-mail de réinitialisation";
+          if (err.code === "auth/user-not-found") {
+            msg = "Aucun compte trouvé avec cette adresse e-mail";
+          } else if (err.code === "auth/invalid-email") {
+            msg = "Adresse e-mail invalide";
+          }
+          showToast(msg);
+          btn.disabled = false;
+          btn.textContent = "Envoyer le lien de récupération";
+        }
+      });
+    }
+
     function renderDirectAuthScreen() {
       const isReg = state.authTab === "register";
       return `
@@ -1365,6 +1431,13 @@
               <label>Mot de passe ${isReg ? "(6 caractères min.)" : ""}</label>
               <input type="password" id="authPass" required minlength="6" placeholder="••••••••" />
             </div>
+            ${!isReg ? `
+              <div class="forgot-link-wrap">
+                <button type="button" class="forgot-link-btn" id="forgotPasswordBtn">
+                  Mot de passe oublié ?
+                </button>
+              </div>
+            ` : ""}
             ${isReg ? `
               <div class="field">
                 <label>Code parrain (optionnel)</label>
@@ -1390,6 +1463,7 @@
       const tabReg = document.getElementById("tabRegisterBtn");
       const tabLog = document.getElementById("tabLoginBtn");
       const switchLink = document.getElementById("inlineSwitchMode");
+      const forgotBtn = document.getElementById("forgotPasswordBtn");
       const form = document.getElementById("directAuthForm");
 
       if (tabReg) {
@@ -1402,6 +1476,12 @@
         tabLog.addEventListener("click", () => {
           state.authTab = "login";
           render();
+        });
+      }
+      if (forgotBtn) {
+        forgotBtn.addEventListener("click", () => {
+          const existingEmail = document.getElementById("authEmail")?.value.trim() || "";
+          openForgotPasswordModal(existingEmail);
         });
       }
       if (switchLink) {
